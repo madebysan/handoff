@@ -19,7 +19,7 @@ Complete it privately, then export one document you control.</p>
 Handoff walks you through the information an estate attorney would ask for, so the people you leave behind aren't searching drawers and guessing passwords.
 
 - Twelve guided sections, from key contacts and accounts to digital life and personal wishes.
-- Everything stays in your browser until you download it.
+- Your browser saves your answers and creates the document on your device.
 - Export a formatted PDF or Markdown file, in English or Spanish.
 
 ## How it works
@@ -28,7 +28,11 @@ Work through the sections in any order: contacts, financial accounts, insurance,
 
 ## Privacy
 
-No account, no server, no analytics, and fonts are self-hosted, so the page makes no outside requests. Your answers are saved in your browser and leave only when you download the document. You can clear them at any time.
+The hosted site uses [Vercel Web Analytics](https://vercel.com/docs/analytics/privacy-policy) to count visits and page views. Analytics can include the page URL, referrer, browser and device type. Handoff does not send your answers or document contents to Vercel.
+
+Handoff saves your draft in this browser after your first edit. It does not encrypt the draft. Anyone with access to the same browser profile could read it. If saving fails, retry or download a private copy before leaving.
+
+Downloading a document leaves the draft in place. To delete the draft, reopen Handoff, choose **Start fresh** and confirm. This does not delete files you downloaded.
 
 ## Install
 

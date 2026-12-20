@@ -1,3 +1,4 @@
+import { downloadDraft } from '../lib/downloadDraft'
 import { useCallback, useState, useReducer, type ReactNode } from 'react'
 import { useI18n } from '../i18n'
 import { useAutoSave } from '../hooks/useAutoSave'
@@ -9,21 +10,35 @@ import {
   markSecurityWarningShown,
 } from '../lib/storage'
 import { InterviewContext } from './interview-context'
-import { initialState, interviewReducer } from './interview-state'
+import { initialState, interviewReducer, type Action, type InterviewState } from './interview-state'
+
+interface Draft { state: InterviewState; dirty: boolean }
+
+function reduceDraft(draft: Draft, action: Action | { type: 'RESUME'; state: InterviewState }): Draft {
+  if (action.type === 'RESUME') return { state: action.state, dirty: false }
+  const state = interviewReducer(draft.state, action)
+  switch (action.type) {
+    case 'SET_CURRENT_SECTION': return { state, dirty: draft.dirty }
+    case 'RESET_STATE':
+    case 'SET_LAST_SAVED': return { state, dirty: false }
+    default: return { state, dirty: true }
+  }
+}
 
 export function InterviewProvider({ children }: { children: ReactNode }) {
   const { locale, t } = useI18n()
-  const [state, dispatch] = useReducer(interviewReducer, initialState)
+  const [{ state, dirty }, dispatch] = useReducer(reduceDraft, { state: initialState, dirty: false })
   const [showResume, setShowResume] = useState(() => hasSavedData())
   const [showSecurityWarning, setShowSecurityWarning] = useState(false)
   const [confirmingFresh, setConfirmingFresh] = useState(false)
 
-  useAutoSave(state, dispatch)
+  const [clearFailed, setClearFailed] = useState(false)
+  const { failed, retry } = useAutoSave(state, dispatch, dirty && !showResume)
 
   const handleResume = () => {
     const saved = loadFromLocalStorage()
     if (saved) {
-      dispatch({ type: 'LOAD_STATE', state: saved })
+      dispatch({ type: 'RESUME', state: saved })
       if (!hasSecurityWarningBeenShown()) {
         setShowSecurityWarning(true)
       }
@@ -36,7 +51,10 @@ export function InterviewProvider({ children }: { children: ReactNode }) {
       setConfirmingFresh(true)
       return
     }
-    clearLocalStorage()
+    if (!clearLocalStorage()) {
+      setClearFailed(true)
+      return
+    }
     dispatch({ type: 'RESET_STATE' })
     setShowResume(false)
     setConfirmingFresh(false)
@@ -68,6 +86,7 @@ export function InterviewProvider({ children }: { children: ReactNode }) {
             <p className="text-secondary-foreground text-sm mb-6">
               {t.interview.resume.body(savedDate)}
             </p>
+            {clearFailed && <p role="alert">{t.interview.clearFailed}</p>}
             <div className="flex gap-3">
               <button
                 onClick={handleResume}
@@ -110,6 +129,15 @@ export function InterviewProvider({ children }: { children: ReactNode }) {
         </div>
       )}
 
+      {failed && (
+        <div role="alert" className="fixed inset-x-4 bottom-4 z-50 mx-auto max-w-lg rounded-xl border border-destructive bg-background p-4 text-foreground shadow-lg">
+          <p>{t.interview.unsaved}</p>
+          <div className="mt-2 flex gap-4 font-medium underline">
+            <button onClick={retry}>{t.interview.retrySave}</button>
+            <button onClick={() => downloadDraft(state)}>{t.interview.downloadDraft}</button>
+          </div>
+        </div>
+      )}
       {children}
     </InterviewContext.Provider>
   )

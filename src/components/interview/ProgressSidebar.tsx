@@ -1,3 +1,4 @@
+import { downloadDraft } from '../../lib/downloadDraft'
 import { useRef } from 'react'
 import { getSections } from '../../lib/interview-data'
 import { mockState } from '../../lib/mock-data'
@@ -72,17 +73,7 @@ export default function ProgressSidebar({ currentSectionId, onNavigate }: Progre
     }
   }
 
-  // Export progress as JSON file
-  const handleExport = () => {
-    const data = JSON.stringify(state, null, 2)
-    const blob = new Blob([data], { type: 'application/json' })
-    const url = URL.createObjectURL(blob)
-    const a = document.createElement('a')
-    a.href = url
-    a.download = `handoff-draft-${new Date().toISOString().split('T')[0]}.json`
-    a.click()
-    URL.revokeObjectURL(url)
-  }
+  const handleExport = () => downloadDraft(state)
 
   // Import progress from JSON file
   const handleImport = (e: React.ChangeEvent<HTMLInputElement>) => {

@@ -38,7 +38,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo<I18nContextValue>(() => {
     const setLocale = (nextLocale: Locale) => {
-      window.localStorage.setItem(LOCALE_STORAGE_KEY, nextLocale)
+      try { window.localStorage.setItem(LOCALE_STORAGE_KEY, nextLocale) } catch { /* Session only. */ }
       setLocaleState(nextLocale)
     }
 

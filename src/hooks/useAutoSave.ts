@@ -1,25 +1,25 @@
-import { useEffect, useRef } from 'react'
-import type { InterviewState } from '../context/InterviewContext'
+import { useCallback, useEffect, useState, type Dispatch } from 'react'
+import type { InterviewState, Action } from '../context/interview-state'
 import { saveToLocalStorage } from '../lib/storage'
 
-export function useAutoSave(state: InterviewState, dispatch: React.Dispatch<{ type: 'SET_LAST_SAVED'; timestamp: string }>) {
-  const timeoutRef = useRef<ReturnType<typeof setTimeout>>(undefined)
+export function useAutoSave(state: InterviewState, dispatch: Dispatch<Action>, enabled: boolean) {
+  const [failed, setFailed] = useState(false)
+  const save = useCallback(() => {
+    const timestamp = new Date().toISOString()
+    const ok = saveToLocalStorage({ ...state, lastSaved: timestamp })
+    setFailed(!ok)
+    if (ok) dispatch({ type: 'SET_LAST_SAVED', timestamp })
+  }, [state, dispatch])
 
   useEffect(() => {
-    // Debounce: save 1 second after last change
-    if (timeoutRef.current) {
-      clearTimeout(timeoutRef.current)
-    }
-
-    timeoutRef.current = setTimeout(() => {
-      saveToLocalStorage(state)
-      dispatch({ type: 'SET_LAST_SAVED', timestamp: new Date().toISOString() })
-    }, 1000)
-
+    if (!enabled) return
+    const timer = setTimeout(save, 1000)
+    window.addEventListener('pagehide', save)
     return () => {
-      if (timeoutRef.current) {
-        clearTimeout(timeoutRef.current)
-      }
+      clearTimeout(timer)
+      window.removeEventListener('pagehide', save)
     }
-  }, [state, dispatch])
+  }, [enabled, save])
+
+  return { failed: enabled && failed, retry: save }
 }

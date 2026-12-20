@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react'
-import { ShieldCheck, Clock, FileText, Heart, Users, Lock, ArrowRight, CheckCircle2, Eye, EyeOff, WifiOff, Timer, Save } from 'lucide-react'
+import { ShieldCheck, Clock, FileText, Heart, Users, Lock, ArrowRight, CheckCircle2, Eye, ChartColumn, Monitor, Timer, Save } from 'lucide-react'
 import { useI18n } from '../i18n'
 import LanguageSwitcher from '../components/common/LanguageSwitcher'
 
@@ -95,29 +95,29 @@ function FeatureVisual({ featureKey }: { featureKey: string }) {
             </div>
             <div className="flex items-center gap-3 px-4 py-3 rounded-xl bg-background">
               <div className="w-8 h-8 rounded-full bg-accent flex items-center justify-center flex-shrink-0">
-                <WifiOff className="w-4 h-4 text-accent-foreground" />
+                <Monitor className="w-4 h-4 text-accent-foreground" />
               </div>
               <div className="flex-1">
-                <p className="text-xs font-semibold text-foreground">{copy.noNetworkTitle}</p>
-                <p className="text-[11px] text-muted-foreground">{copy.noNetworkBody}</p>
+                <p className="text-xs font-semibold text-foreground">{copy.resumeDraftTitle}</p>
+                <p className="text-[11px] text-muted-foreground">{copy.resumeDraftBody}</p>
               </div>
             </div>
             <div className="flex items-center gap-3 px-4 py-3 rounded-xl bg-background">
               <div className="w-8 h-8 rounded-full bg-accent flex items-center justify-center flex-shrink-0">
-                <EyeOff className="w-4 h-4 text-accent-foreground" />
+                <ChartColumn className="w-4 h-4 text-accent-foreground" />
               </div>
               <div className="flex-1">
-                <p className="text-xs font-semibold text-foreground">{copy.noTrackingTitle}</p>
-                <p className="text-[11px] text-muted-foreground">{copy.noTrackingBody}</p>
+                <p className="text-xs font-semibold text-foreground">{copy.siteAnalyticsTitle}</p>
+                <p className="text-[11px] text-muted-foreground">{copy.siteAnalyticsBody}</p>
               </div>
             </div>
             <div className="flex items-center gap-3 px-4 py-3 rounded-xl bg-background">
               <div className="w-8 h-8 rounded-full bg-accent flex items-center justify-center flex-shrink-0">
-                <Lock className="w-4 h-4 text-accent-foreground" />
+                <FileText className="w-4 h-4 text-accent-foreground" />
               </div>
               <div className="flex-1">
-                <p className="text-xs font-semibold text-foreground">{copy.downloadGoneTitle}</p>
-                <p className="text-[11px] text-muted-foreground">{copy.downloadGoneBody}</p>
+                <p className="text-xs font-semibold text-foreground">{copy.downloadCopyTitle}</p>
+                <p className="text-[11px] text-muted-foreground">{copy.downloadCopyBody}</p>
               </div>
             </div>
           </div>

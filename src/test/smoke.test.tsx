@@ -66,8 +66,19 @@ describe('Landing Page', () => {
   it('renders value propositions', () => {
     renderWithProviders(<LandingPage />)
     expect(screen.getByText('Structured completeness')).toBeInTheDocument()
-    expect(screen.getByText('Zero-trust privacy')).toBeInTheDocument()
+    expect(screen.getByText('A draft on this device')).toBeInTheDocument()
     expect(screen.getByText('A gift to your family')).toBeInTheDocument()
+  })
+
+  it.each([
+    ['en', 'Your draft stays in this browser.', /does not send your answers/i],
+    ['es', 'Tu borrador se queda en este navegador.', /no envía tus respuestas/i],
+  ] as const)('explains page analytics and local answers in %s', (locale, title, answers) => {
+    localStorageMock.setItem('handoff-locale', locale)
+    renderWithProviders(<LandingPage />)
+    expect(screen.getByRole('heading', { name: title })).toBeInTheDocument()
+    expect(screen.getByText(/Vercel Web Analytics/)).toHaveTextContent(answers)
+    expect(screen.queryByText(/no tracking or analytics|sin rastreo ni analíticas/i)).toBeNull()
   })
 
   it('renders how it works section', () => {

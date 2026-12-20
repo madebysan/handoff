@@ -36,7 +36,8 @@ export function getStoredLocale(): Locale {
   const pathLocale = getPathLocale()
   if (pathLocale) return pathLocale
 
-  const storedLocale = window.localStorage.getItem(LOCALE_STORAGE_KEY)
+  let storedLocale: string | null = null
+  try { storedLocale = window.localStorage.getItem(LOCALE_STORAGE_KEY) } catch { /* Use browser language. */ }
   if (isLocale(storedLocale) && canUseStoredLocale(storedLocale)) return storedLocale
 
   const browserLocale = window.navigator.language.toLowerCase()

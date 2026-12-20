@@ -19,4 +19,4 @@ Handoff walks you through twelve sections based on what estate attorneys typical
 11. **Personal Wishes:** funeral, memorial, personal messages
 12. **Sign & Finish:** signature, date, personal proof
 
-When you're done, review the document and download a formatted PDF or Markdown file. Nothing is sent to a server. Your data stays in the browser and leaves only when you download the document.
+When you're done, review the document and download a formatted PDF or Markdown file. Your browser creates the file on your device. Downloading it leaves your draft in place. See [Privacy](../README.md#privacy) for details about local drafts and page analytics.

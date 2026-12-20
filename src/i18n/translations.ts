@@ -10,7 +10,7 @@ const en = {
   meta: {
     title: 'Handoff - Everything your family would need to know',
     description:
-      'Everything your family would need to know. Accounts, documents, wishes, organized into a single document you control entirely. 100% private, no accounts, no servers.',
+      'Organize accounts, documents and wishes for your family. Handoff saves your draft in this browser and creates a document you can download.',
   },
   language: {
     label: 'Language',
@@ -133,7 +133,7 @@ const en = {
     heroTitle: 'One document so your family never has to guess.',
     heroBody:
       'Handoff guides you through everything your family would need to know: accounts, documents, wishes, and more. Then it produces a single document you control entirely.',
-    heroNote: 'Free forever. No account needed. Nothing stored online.',
+    heroNote: 'Free forever. No account needed. Your answers stay in this browser.',
     whyEyebrow: 'Why Handoff',
     whyTitle: 'Everything your family would need, in one place.',
     whyBody:
@@ -142,14 +142,14 @@ const en = {
       documentTitle: 'Your Handoff Document',
       sectionsCount: '12 sections',
       dataFlowTitle: 'How your data flows',
-      typeAnswersTitle: 'You type answers',
-      typeAnswersBody: 'Data stays in your browser tab',
-      noNetworkTitle: 'No network requests',
-      noNetworkBody: 'Zero data sent to any server',
-      noTrackingTitle: 'No tracking or analytics',
-      noTrackingBody: "We don't know you exist",
-      downloadGoneTitle: "Download and it's gone",
-      downloadGoneBody: 'Clear browser data anytime',
+      typeAnswersTitle: 'You enter your answers',
+      typeAnswersBody: 'This browser saves your draft',
+      resumeDraftTitle: 'No account needed',
+      resumeDraftBody: 'Return to this browser to continue',
+      siteAnalyticsTitle: 'Site analytics',
+      siteAnalyticsBody: 'Vercel counts visits and page views',
+      downloadCopyTitle: 'You download a copy',
+      downloadCopyBody: 'Your draft stays here until you clear it',
       withoutTitle: 'Without a Handoff document',
       withTitle: 'With a Handoff document',
       withBody: 'Everything answered, organized, in one place.',
@@ -177,9 +177,9 @@ const en = {
       },
       {
         key: 'privacy',
-        title: 'Zero-trust privacy',
+        title: 'A draft on this device',
         description:
-          'Nothing leaves your browser. No accounts, no servers, no data collection. Your information stays on your device.',
+          'Handoff saves your answers in this browser and creates your document here. You choose who gets a copy.',
       },
       {
         key: 'gift',
@@ -228,19 +228,19 @@ const en = {
       },
     ],
     privacyEyebrow: 'Privacy',
-    privacyTitle: 'Your data never leaves your device.',
+    privacyTitle: 'Your draft stays in this browser.',
     privacyBody:
-      "Handoff runs entirely in your browser. We don't have servers, accounts, or analytics. There's no database to hack because there's no database, period.",
+      'We use Vercel Web Analytics to count visits and page views. Handoff does not send your answers or the contents of your document to Vercel.',
     privacyBullets: [
-      'No account creation required',
-      'No data transmitted to any server',
-      'Everything saved locally in your browser',
-      'Export your document and clear your data anytime',
+      'No account needed',
+      'Your browser creates the PDF or Markdown file',
+      'Downloading a copy leaves your draft in place',
+      'Clear the draft separately when you’re done',
     ],
     privacyCardTitle:
-      'The most secure personal document tool is the one that never sees your data.',
+      'Using a shared device?',
     privacyCardBody:
-      'Unlike cloud-based services, Handoff has no server to breach. Your sensitive information: bank accounts, insurance policies, passwords, stays in your browser and in the document you download.',
+      'Handoff does not encrypt your draft. Anyone with access to this browser profile could read it. To delete the draft, reopen Handoff and choose Start fresh, then confirm. Keep downloaded copies somewhere private.',
     togetherTitle: 'Do it together',
     togetherBody:
       'Thinking about suggesting this to a parent or partner? The easiest way to start the conversation is to do it yourself first, then share yours.',
@@ -343,6 +343,10 @@ const en = {
     whyThisMatters: 'Why this matters:',
     sidebarSubtitle: 'Your Handoff document',
     reviewAndFinish: 'Save Changes',
+    unsaved: 'Your changes are not saved. Download a private copy before leaving this page.',
+    retrySave: 'Retry',
+    downloadDraft: 'Download draft',
+    clearFailed: 'This browser could not clear your draft. Check your storage settings.',
     saveDraft: 'Save',
     loadDraft: 'Load',
     prefilledDemo: 'Prefilled demo',
@@ -352,7 +356,7 @@ const en = {
     switchToEmpty: 'Switch to empty state',
     switchToDemo: 'Switch to demo data',
     privacyNote:
-      'Your data never leaves your device. Everything is stored locally in your browser. Nothing is sent to any server.',
+      'This browser saves your draft. Vercel counts page views. Handoff keeps your answers out of analytics.',
     resume: {
       title: 'Welcome back',
       body: (date: string | null) =>
@@ -364,9 +368,9 @@ const en = {
     security: {
       title: 'A note about privacy',
       body:
-        'Your responses are saved locally in this browser only. They are not encrypted and could be read by anyone with access to this device.',
+        'Handoff saves your answers in this browser without encrypting them. Anyone who uses the same browser profile could read them.',
       followup:
-        "When you're done, you can clear your data from the sidebar. Nothing is ever sent to any server.",
+        'We use Vercel Web Analytics to count visits and page views. Handoff does not send your answers to Vercel. To delete your draft, reopen Handoff, choose Start fresh and confirm.',
       action: 'Got it',
     },
   },
@@ -763,7 +767,7 @@ const en = {
     footer:
       'The best way to start this conversation is not "you need to do this." It is "I just did this, want to do yours?"',
     text: (origin: string) =>
-      `I just used Handoff to organize all my important information for our family: accounts, documents, contacts, everything they would need to know. It took about 30 minutes.\n\nYou should do one too. It is free, nothing gets stored online, and you keep the document yourself.\n\nHere is the link: ${origin}`,
+      `I just used Handoff to organize all my important information for our family: accounts, documents, contacts, everything they would need to know. It took about 30 minutes.\n\nYou should do one too. It’s free, your answers stay in your browser, and you can download your own copy.\n\nHere is the link: ${origin}`,
   },
   document: {
     dateLocale: 'en-US',
@@ -867,7 +871,7 @@ const es: Translation = {
   meta: {
     title: 'Handoff - Todo lo que tu familia necesitaría saber',
     description:
-      'Todo lo que tu familia necesitaría saber. Cuentas, documentos y deseos organizados en un solo documento que controlas por completo. 100% privado, sin cuentas y sin servidores.',
+      'Organiza tus cuentas, documentos y deseos para tu familia. Handoff guarda tu borrador en este navegador y crea un documento que puedes descargar.',
   },
   language: {
     label: 'Idioma',
@@ -991,7 +995,7 @@ const es: Translation = {
     heroTitle: 'Un documento para que tu familia no tenga que adivinar.',
     heroBody:
       'Handoff te guía por todo lo que tu familia necesitaría saber: cuentas, documentos, deseos y más. Luego crea un solo documento que controlas por completo.',
-    heroNote: 'Gratis para siempre. Sin cuenta. Nada se guarda en línea.',
+    heroNote: 'Siempre gratis. Sin cuenta. Tus respuestas se quedan en este navegador.',
     whyEyebrow: 'Por qué Handoff',
     whyTitle: 'Todo lo que tu familia necesitaría, en un solo lugar.',
     whyBody:
@@ -1001,13 +1005,13 @@ const es: Translation = {
       sectionsCount: '12 secciones',
       dataFlowTitle: 'Cómo fluyen tus datos',
       typeAnswersTitle: 'Escribes tus respuestas',
-      typeAnswersBody: 'Los datos se quedan en la pestaña del navegador',
-      noNetworkTitle: 'Sin solicitudes de red',
-      noNetworkBody: 'Cero datos enviados a un servidor',
-      noTrackingTitle: 'Sin rastreo ni analíticas',
-      noTrackingBody: 'No sabemos que existes',
-      downloadGoneTitle: 'Descargas y desaparece',
-      downloadGoneBody: 'Puedes borrar los datos del navegador cuando quieras',
+      typeAnswersBody: 'Este navegador guarda tu borrador',
+      resumeDraftTitle: 'No necesitas una cuenta',
+      resumeDraftBody: 'Vuelve a este navegador para continuar',
+      siteAnalyticsTitle: 'Estadísticas del sitio',
+      siteAnalyticsBody: 'Vercel cuenta las visitas y las páginas vistas',
+      downloadCopyTitle: 'Descargas una copia',
+      downloadCopyBody: 'El borrador se queda aquí hasta que lo borres',
       withoutTitle: 'Sin un documento Handoff',
       withTitle: 'Con un documento Handoff',
       withBody: 'Todo respondido, organizado y en un solo lugar.',
@@ -1035,9 +1039,9 @@ const es: Translation = {
       },
       {
         key: 'privacy',
-        title: 'Privacidad de confianza cero',
+        title: 'Un borrador en este dispositivo',
         description:
-          'Nada sale de tu navegador. Sin cuentas, sin servidores, sin recolección de datos. Tu información se queda en tu dispositivo.',
+          'Handoff guarda tus respuestas y crea el documento en este navegador. Tú decides con quién compartirlo.',
       },
       {
         key: 'gift',
@@ -1086,19 +1090,19 @@ const es: Translation = {
       },
     ],
     privacyEyebrow: 'Privacidad',
-    privacyTitle: 'Tus datos nunca salen de tu dispositivo.',
+    privacyTitle: 'Tu borrador se queda en este navegador.',
     privacyBody:
-      'Handoff funciona completamente en tu navegador. No tenemos servidores, cuentas ni analíticas. No hay base de datos que hackear porque no hay base de datos.',
+      'Usamos Vercel Web Analytics para contar las visitas y las páginas vistas. Handoff no envía tus respuestas ni el contenido de tu documento a Vercel.',
     privacyBullets: [
-      'No requiere crear cuenta',
-      'No se transmite ningún dato a servidores',
-      'Todo se guarda localmente en tu navegador',
-      'Exporta tu documento y borra tus datos cuando quieras',
+      'No necesitas una cuenta',
+      'Tu navegador crea el archivo PDF o Markdown',
+      'Descargar una copia no borra el borrador',
+      'Cuando termines, borra el borrador por separado',
     ],
     privacyCardTitle:
-      'La herramienta más segura para un documento personal es la que nunca ve tus datos.',
+      '¿Compartes este dispositivo?',
     privacyCardBody:
-      'A diferencia de servicios en la nube, Handoff no tiene un servidor que puedan vulnerar. Tu información sensible: cuentas bancarias, pólizas, contraseñas, se queda en tu navegador y en el documento que descargas.',
+      'Handoff no cifra tu borrador. Quien tenga acceso a este perfil del navegador podría leerlo. Para borrarlo, vuelve a abrir Handoff, elige Empezar de cero y confirma. Guarda las copias que descargues en un lugar privado.',
     togetherTitle: 'Háganlo juntos',
     togetherBody:
       '¿Quieres sugerírselo a un padre o pareja? La forma más fácil de iniciar la conversación es hacerlo tú primero y luego compartir el tuyo.',
@@ -1201,6 +1205,10 @@ const es: Translation = {
     whyThisMatters: 'Por qué importa:',
     sidebarSubtitle: 'Tu documento Handoff',
     reviewAndFinish: 'Guardar Cambios',
+    unsaved: 'No se han guardado los cambios. Descarga una copia privada antes de salir.',
+    retrySave: 'Reintentar',
+    downloadDraft: 'Descargar borrador',
+    clearFailed: 'El navegador no ha podido borrar el borrador. Revisa los ajustes de almacenamiento.',
     saveDraft: 'Guardar',
     loadDraft: 'Cargar',
     prefilledDemo: 'Demo con datos',
@@ -1210,7 +1218,7 @@ const es: Translation = {
     switchToEmpty: 'Cambiar a estado vacío',
     switchToDemo: 'Cambiar a datos demo',
     privacyNote:
-      'Tus datos nunca salen de tu dispositivo. Todo se guarda localmente en tu navegador. Nada se envía a ningún servidor.',
+      'Este navegador guarda tu borrador. Vercel cuenta las páginas vistas. Handoff no incluye tus respuestas en las estadísticas.',
     resume: {
       title: 'Bienvenido de vuelta',
       body: (date: string | null) =>
@@ -1222,9 +1230,9 @@ const es: Translation = {
     security: {
       title: 'Una nota sobre privacidad',
       body:
-        'Tus respuestas se guardan solo de forma local en este navegador. No están cifradas y podrían ser leídas por cualquier persona con acceso a este dispositivo.',
+        'Handoff guarda tus respuestas en este navegador sin cifrarlas. Quien use el mismo perfil del navegador podría leerlas.',
       followup:
-        'Cuando termines, puedes borrar tus datos desde la barra lateral. Nada se envía nunca a ningún servidor.',
+        'Usamos Vercel Web Analytics para contar las visitas y las páginas vistas. Handoff no envía tus respuestas a Vercel. Para borrar el borrador, vuelve a abrir Handoff, elige Empezar de cero y confirma.',
       action: 'Entendido',
     },
   },
@@ -1624,7 +1632,7 @@ const es: Translation = {
     footer:
       'La mejor forma de empezar esta conversación no es "tienes que hacer esto". Es "yo acabo de hacerlo, ¿quieres hacer el tuyo?"',
     text: (origin: string) =>
-      `Acabo de usar Handoff para organizar toda mi información importante para nuestra familia: cuentas, documentos, contactos, todo lo que necesitarían saber. Me tomó unos 30 minutos.\n\nTú también deberías hacer uno. Es gratis, nada se guarda en línea y tú conservas el documento.\n\nAquí está el enlace: ${origin}`,
+      `Acabo de usar Handoff para organizar toda mi información importante para nuestra familia: cuentas, documentos, contactos, todo lo que necesitarían saber. Me tomó unos 30 minutos.\n\nTú también deberías hacer uno. Es gratis, tus respuestas se quedan en tu navegador y puedes descargar tu propia copia.\n\nAquí está el enlace: ${origin}`,
   },
   document: {
     dateLocale: 'es-ES',
