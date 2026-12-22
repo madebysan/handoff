@@ -1,4 +1,5 @@
 import type { InterviewState } from '../context/InterviewContext'
+import { BUSINESS_FIELDS, DIGITAL_FIELDS, hasBusinessData, hasDigitalData } from './export-fields'
 import { getSection, getSections } from './interview-data'
 import { translations, type Translation } from '../i18n/translations'
 
@@ -643,26 +644,14 @@ export async function generatePDF(
   }
 
   // Section F: Digital Life
-  const digitalEntries = [
-    { key: 'emailAccounts', label: labels.emailAccounts },
-    { key: 'passwordManager', label: labels.passwordManager },
-    { key: 'twoFactorAuth', label: labels.twoFactorAuth },
-    { key: 'socialMediaWishes', label: labels.socialMedia },
-    { key: 'cloudStorage', label: labels.cloudStorage },
-    { key: 'subscriptions', label: labels.subscriptions },
-    { key: 'domainNames', label: labels.domains },
-    { key: 'digitalPurchases', label: labels.digitalPurchases },
-    { key: 'otherDigital', label: labels.otherDigital },
-  ]
-  const hasDigital = digitalEntries.some(e => (state.digital as Record<string, string>)[e.key]?.trim())
-  if (hasDigital) {
+  if (hasDigitalData(state.digital)) {
     const section = getSection('digital', t)
     newPage()
     addSectionHeader(section.letter, section.title)
-    digitalEntries.forEach(e => {
-      const val = (state.digital as Record<string, string>)[e.key]
+    DIGITAL_FIELDS.forEach(f => {
+      const val = state.digital[f.key]
       if (val?.trim()) {
-        addField(e.label, val)
+        addField(labels[f.label], val)
       }
     })
   }
@@ -739,29 +728,16 @@ export async function generatePDF(
   }
 
   // Section I: Business
-  if (state.business.hasBusiness === 'Yes') {
-    const bizEntries = [
-      { key: 'keyContacts', label: labels.keyContacts },
-      { key: 'operatingAgreementLocation', label: labels.operatingAgreement },
-      { key: 'bankAccountAccess', label: labels.bankAccess },
-      { key: 'successionPlan', label: labels.successionPlan },
-      { key: 'otherBusinessNotes', label: labels.otherBusinessNotes },
-    ]
-    const hasBizData = bizEntries.some(e => (state.business as Record<string, string>)[e.key]?.trim())
-    if (hasBizData) {
-      const section = getSection('business', t)
-      newPage()
-      addSectionHeader(section.letter, section.title)
+  if (hasBusinessData(state.business)) {
+    const section = getSection('business', t)
+    newPage()
+    addSectionHeader(section.letter, section.title)
 
-      // Business name + entity as a header card
-      addCard(state.business.businessName || t.document.businessFallback, [
-        { label: labels.entityType, value: state.business.entityType },
-        ...bizEntries.map(e => ({
-          label: e.label,
-          value: (state.business as Record<string, string>)[e.key],
-        })),
-      ])
-    }
+    // Business name + entity as a header card
+    addCard(state.business.businessName?.trim() || t.document.businessFallback, [
+      { label: labels.entityType, value: state.business.entityType },
+      ...BUSINESS_FIELDS.map(f => ({ label: labels[f.label], value: state.business[f.key] })),
+    ])
   }
 
   // Section J: Dependents
@@ -894,13 +870,13 @@ function sectionHasData(state: InterviewState, sectionId: string): boolean {
     case 'property':
       return state.properties.some(p => p.description.trim() !== '' || p.propertyType.trim() !== '')
     case 'digital':
-      return Object.values(state.digital).some(v => v.trim() !== '')
+      return hasDigitalData(state.digital)
     case 'legal':
       return state.legalDocuments.some(d => d.documentType.trim() !== '')
     case 'debts':
       return state.debts.some(d => d.lender.trim() !== '')
     case 'business':
-      return state.business.hasBusiness === 'Yes' && Object.values(state.business).some(v => v.trim() !== '')
+      return hasBusinessData(state.business)
     case 'dependents':
       return Object.values(state.dependents).some(v => v.trim() !== '')
     case 'wishes':

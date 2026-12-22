@@ -1,5 +1,6 @@
 import type { InterviewState } from '../context/InterviewContext'
 import { translations, type Translation } from '../i18n/translations'
+import { BUSINESS_FIELDS, DIGITAL_FIELDS, hasBusinessData, hasDigitalData } from './export-fields'
 import { getSection } from './interview-data'
 
 function translateStoredValue(value: string, t: Translation): string {
@@ -122,26 +123,13 @@ export function generateMarkdown(
     lines.push('')
   }
 
-  const digitalFields = [
-    { key: 'deviceAccess', label: labels.deviceAccess },
-    { key: 'emailAccounts', label: labels.emailAccounts },
-    { key: 'passwordManager', label: labels.passwordManager },
-    { key: 'twoFactorAuth', label: labels.twoFactorAuth },
-    { key: 'socialMediaWishes', label: labels.socialMedia },
-    { key: 'cloudStorage', label: labels.cloudStorage },
-    { key: 'subscriptions', label: labels.subscriptions },
-    { key: 'domainNames', label: labels.domains },
-    { key: 'digitalPurchases', label: labels.digitalPurchases },
-    { key: 'otherDigital', label: labels.otherDigital },
-  ]
-  const hasDigital = digitalFields.some(f => (state.digital as Record<string, string>)[f.key]?.trim())
-  if (hasDigital) {
+  if (hasDigitalData(state.digital)) {
     lines.push(sectionHeading('digital', t))
     lines.push('')
-    digitalFields.forEach(f => {
-      const val = (state.digital as Record<string, string>)[f.key]
+    DIGITAL_FIELDS.forEach(f => {
+      const val = state.digital[f.key]
       if (val?.trim()) {
-        lines.push(`### ${f.label}`)
+        lines.push(`### ${labels[f.label]}`)
         lines.push('')
         lines.push(val.trim())
         lines.push('')
@@ -182,25 +170,16 @@ export function generateMarkdown(
     lines.push('')
   }
 
-  const hasBusiness = state.business.hasBusiness === 'Yes' &&
-    Object.entries(state.business).some(([key, value]) => key !== 'hasBusiness' && value.trim())
-  if (hasBusiness) {
+  if (hasBusinessData(state.business)) {
     lines.push(sectionHeading('business', t))
     lines.push('')
     if (state.business.businessName) lines.push(`**${t.document.businessFallback}:** ${state.business.businessName}`)
     if (state.business.entityType) lines.push(`**${labels.entityType}:** ${state.business.entityType}`)
     lines.push('')
-    const businessFields = [
-      { key: 'keyContacts', label: labels.keyContacts },
-      { key: 'operatingAgreementLocation', label: labels.operatingAgreement },
-      { key: 'bankAccountAccess', label: labels.bankAccess },
-      { key: 'successionPlan', label: labels.successionPlan },
-      { key: 'otherBusinessNotes', label: labels.otherBusinessNotes },
-    ]
-    businessFields.forEach(f => {
-      const val = (state.business as Record<string, string>)[f.key]
+    BUSINESS_FIELDS.forEach(f => {
+      const val = state.business[f.key]
       if (val?.trim()) {
-        lines.push(`### ${f.label}`)
+        lines.push(`### ${labels[f.label]}`)
         lines.push('')
         lines.push(val.trim())
         lines.push('')
